@@ -9,10 +9,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="MSRP Squad | Clear prices. Less noise.">
 <meta property="og:description" content="Pokémon TCG restock alerts in Discord from Target, Walmart, Pokémon Center and 14 indie hobby shops. Squad Free: alerts 2 minutes after Pro. Squad Pro: every alert instantly, with your pings and price drops. 5-day free trial.">
-<meta property="og:image" content="https://msrpsquad.com/assets/og-squad.png">
+<meta property="og:image" content="https://msrpsquad.com/assets/og.png">
 <meta property="og:url" content="https://msrpsquad.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://msrpsquad.com/assets/og-squad.png">
+<meta name="twitter:image" content="https://msrpsquad.com/assets/og.png">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="site.css?v=drop-zone-1">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/squad-foil.webp" as="image">
-<link rel="stylesheet" href="drop-zone.css?v=1">
+<link rel="stylesheet" href="drop-zone.css?v=crew-art-1">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -99,28 +99,64 @@
   <div class="wrap">
     <p class="kicker" data-r>For collectors</p>
     <h2 data-r>Two worlds. <span class="gold">One Squad.</span></h2>
-    <p class="sub" data-r>Pick a character from your crew.</p>
+    <p class="sub" data-r>Tap a character to see the artwork up close.</p>
     <div class="world-grid">
       <article class="world pkm-w" data-r>
         <header><h3>Pokémon TCG</h3><p>Alerts live today: Target, Walmart, Pokémon Center and 14 indie hobby shops.</p></header>
         <div class="crew-grid">
-<button type="button" class="crew pkm" data-c="pikachu" data-say="Pika-pika! New drop?" data-pop aria-label="Pikachu: tap me"><span class="chr" data-c="pikachu"></span><span class="nm">Pikachu</span></button>
-<button type="button" class="crew pkm" data-c="charmander" data-say="Hot restock!" data-pop aria-label="Charmander: tap me"><span class="chr" data-c="charmander"></span><span class="nm">Charmander</span></button>
-<button type="button" class="crew pkm" data-c="squirtle" data-say="Squirtle squad, assemble!" data-pop aria-label="Squirtle: tap me"><span class="chr" data-c="squirtle"></span><span class="nm">Squirtle</span></button>
-<button type="button" class="crew pkm" data-c="bulbasaur" data-say="Bulba! Alert incoming." data-pop aria-label="Bulbasaur: tap me"><span class="chr" data-c="bulbasaur"></span><span class="nm">Bulbasaur</span></button>
-<button type="button" class="crew pkm" data-c="eevee" data-say="Which one will I pick?" data-pop aria-label="Eevee: tap me"><span class="chr" data-c="eevee"></span><span class="nm">Eevee</span></button>
-<button type="button" class="crew pkm" data-c="psyduck" data-say="Wait... what's MSRP?" data-pop aria-label="Psyduck: tap me"><span class="chr" data-c="psyduck"></span><span class="nm">Psyduck</span></button>
+<button type="button" class="crew" data-say="Pika-pika! New drop?" aria-label="View Pikachu" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/pikachu.webp" width="431" height="405" loading="lazy" decoding="async" alt="">
+          <span class="nm">Pikachu</span>
+        </button>
+<button type="button" class="crew" data-say="Hot restock!" aria-label="View Charmander" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/charmander.webp" width="382" height="431" loading="lazy" decoding="async" alt="">
+          <span class="nm">Charmander</span>
+        </button>
+<button type="button" class="crew" data-say="Squirtle squad, assemble!" aria-label="View Squirtle" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/squirtle.webp" width="417" height="431" loading="lazy" decoding="async" alt="">
+          <span class="nm">Squirtle</span>
+        </button>
+<button type="button" class="crew" data-say="Bulba! Alert incoming." aria-label="View Bulbasaur" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/bulbasaur.webp" width="431" height="402" loading="lazy" decoding="async" alt="">
+          <span class="nm">Bulbasaur</span>
+        </button>
+<button type="button" class="crew" data-say="Which one will I pick?" aria-label="View Eevee" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/eevee.webp" width="351" height="431" loading="lazy" decoding="async" alt="">
+          <span class="nm">Eevee</span>
+        </button>
+<button type="button" class="crew" data-say="Wait... what's MSRP?" aria-label="View Psyduck" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/psyduck.webp" width="333" height="431" loading="lazy" decoding="async" alt="">
+          <span class="nm">Psyduck</span>
+        </button>
         </div>
       </article>
       <article class="world opc-w" data-r>
         <header><h3>One Piece TCG</h3><p>Binder full of Straw Hats? Tell us in the Discord which One Piece TCG drops you want us to watch. Alerts today cover Pokémon.</p></header>
         <div class="crew-grid">
-<button type="button" class="crew opc" data-c="luffy" data-say="I'm gonna be King of the Restocks!" data-pop aria-label="Luffy: tap me"><span class="chr" data-c="luffy"></span><span class="nm">Luffy</span></button>
-<button type="button" class="crew opc" data-c="zoro" data-say="...Which way is the Target?" data-pop aria-label="Zoro: tap me"><span class="chr" data-c="zoro"></span><span class="nm">Zoro</span></button>
-<button type="button" class="crew opc" data-c="nami" data-say="At MSRP? Show me the link." data-pop aria-label="Nami: tap me"><span class="chr" data-c="nami"></span><span class="nm">Nami</span></button>
-<button type="button" class="crew opc" data-c="usopp" data-say="I spotted it first. Obviously." data-pop aria-label="Usopp: tap me"><span class="chr" data-c="usopp"></span><span class="nm">Usopp</span></button>
-<button type="button" class="crew opc" data-c="sanji" data-say="Alerts first. Always." data-pop aria-label="Sanji: tap me"><span class="chr" data-c="sanji"></span><span class="nm">Sanji</span></button>
-<button type="button" class="crew opc" data-c="chopper" data-say="Welcome to the Squad!" data-pop aria-label="Chopper: tap me"><span class="chr" data-c="chopper"></span><span class="nm">Chopper</span></button>
+<button type="button" class="crew" data-say="I'm gonna be King of the Restocks!" aria-label="View Luffy" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/luffy.webp" width="503" height="580" loading="lazy" decoding="async" alt="">
+          <span class="nm">Luffy</span>
+        </button>
+<button type="button" class="crew" data-say="...Which way is the Target?" aria-label="View Zoro" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/zoro.webp" width="474" height="580" loading="lazy" decoding="async" alt="">
+          <span class="nm">Zoro</span>
+        </button>
+<button type="button" class="crew" data-say="At MSRP? Show me the link." aria-label="View Nami" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/nami.webp" width="374" height="580" loading="lazy" decoding="async" alt="">
+          <span class="nm">Nami</span>
+        </button>
+<button type="button" class="crew" data-say="I spotted it first. Obviously." aria-label="View Usopp" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/usopp.webp" width="558" height="580" loading="lazy" decoding="async" alt="">
+          <span class="nm">Usopp</span>
+        </button>
+<button type="button" class="crew" data-say="Alerts first. Always." aria-label="View Sanji" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/sanji.webp" width="355" height="580" loading="lazy" decoding="async" alt="">
+          <span class="nm">Sanji</span>
+        </button>
+<button type="button" class="crew" data-say="Welcome to the Squad!" aria-label="View Chopper" aria-haspopup="dialog">
+          <img class="chr" src="assets/characters/chopper.webp" width="580" height="367" loading="lazy" decoding="async" alt="">
+          <span class="nm">Chopper</span>
+        </button>
         </div>
       </article>
     </div>
@@ -217,13 +253,18 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" class="logo" role="img" aria-label="MSRP Squad"> <g transform="translate(10 10)"> <rect x="0" y="0" width="100" height="100" rx="22" fill="#1E40FF"/> <g transform="rotate(30 50 50) translate(50 51) scale(0.86) translate(-50 -51)"> <path d="M40 10 H60 L75 28 V86 Q75 93 68 93 H32 Q25 93 25 86 V28 Z" fill="#FFFFFF"/> <circle cx="50" cy="24" r="5" fill="#1E40FF"/> <path transform="rotate(-30 50 61)" d="M56 38 L37 64 H48 L44 85 L63 57 H52 L57 38 Z" fill="#FFC700"/> </g> </g> <text x="132" y="83" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="62" letter-spacing="1"> <tspan fill="#FFFFFF">MSRP</tspan><tspan fill="#FFC700" dx="18">SQUAD</tspan> </text> </svg>
     <p><b>Alerts only.</b> MSRP Squad does not sell, hold, reserve or ship products and cannot guarantee stock, price or checkout success. Prices and availability change quickly; always confirm on the retailer's site. Nothing here is financial advice.</p>
     <p>MSRP Squad is an independent fan-run alert service, not affiliated with or endorsed by Nintendo, The Pokémon Company, or Toei Animation.</p>
-    <p>MSRP Squad is also not affiliated with, endorsed by or sponsored by Creatures Inc., GAME FREAK inc., Target, Walmart, Pokémon Center, Best Buy, Amazon or any other retailer. Pokémon and Pokémon character names are trademarks of their respective owners. One Piece and its characters are trademarks of their respective owners. Character artwork on this page is our own fan-style drawing. Some links may be affiliate links; we may earn a commission at no extra cost to you.</p>
+    <p>MSRP Squad is also not affiliated with, endorsed by or sponsored by Creatures Inc., GAME FREAK inc., Target, Walmart, Pokémon Center, Best Buy, Amazon or any other retailer. Pokémon and Pokémon character names are trademarks of their respective owners. One Piece and its characters are trademarks of their respective owners. Character artwork comes from the <a href="https://www.pokemon.com/us/pokedex">Pokédex</a> and the <a href="https://www.onepiece-film.jp/red/en/movie-en/">One Piece Film: Red character gallery</a>. Some links may be affiliate links; we may earn a commission at no extra cost to you.</p>
     <p class="links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="promise.html">MSRP Promise</a> · <a href="mailto:support@msrpsquad.com">support@msrpsquad.com</a> · <a href="https://discord.gg/CTK9a5H8Wj" target="_blank" rel="noopener">Free Discord</a></p>
     <p class="copy">© 2026 MSRP Squad</p>
   </div>
 </footer>
-<script src="chars.js?v=20261208"></script>
+<dialog id="crew-view" aria-labelledby="crew-name">
+  <form method="dialog"><button class="close-crew" aria-label="Close character view">Close</button></form>
+  <img id="crew-art" alt="">
+  <h3 id="crew-name"></h3>
+  <p id="crew-line"></p>
+</dialog>
 <script src="drop-zone.js?v=1"></script>
-<script src="site.js?v=drop-zone-1"></script>
+<script src="site.js?v=crew-art-1"></script>
 </body>
 </html>

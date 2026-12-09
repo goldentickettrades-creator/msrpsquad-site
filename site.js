@@ -5,10 +5,6 @@ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hoverable=matchMedia("(hover:hover) and (pointer:fine)").matches;
 function $(s,c){return (c||D).querySelector(s)}function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
 
-/* characters */
-var LIB=window.MSRP_CHARS||{};
-$$(".chr[data-c]").forEach(function(el){var s=LIB[el.dataset.c];if(s)el.innerHTML=s;});
-
 /* marquee: duplicate for a seamless loop */
 $$(".mq-t").forEach(function(t){t.innerHTML+=t.innerHTML;});
 
@@ -26,10 +22,6 @@ addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationF
 /* reveal on scroll */
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.15,rootMargin:"0px 0px -6% 0px"}):null;
 $$("[data-r]").forEach(function(e){io?io.observe(e):e.classList.add("in")});
-$$(".crew-grid").forEach(function(g){$$("[data-pop]",g).forEach(function(c,i){c.style.transitionDelay=(i*90)+"ms"});});
-var pio="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");pio.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay="0ms"},1400)}})},{threshold:.3}):null;
-$$("[data-pop]").forEach(function(e){pio?pio.observe(e):e.classList.add("in")});
-
 /* floating particles */
 (function(){var box=$("#particles");if(!box||reduce)return;var g=["⚡","✦","◆","✧"];
  for(var i=0;i<(innerWidth<700?10:18);i++){var s=D.createElement("span");s.className="pt";s.textContent=g[i%g.length];
@@ -52,25 +44,24 @@ if(hoverable&&!reduce)$$(".mag").forEach(function(b){
   b.addEventListener("pointerleave",function(){b.style.transform=""});
 });
 
-/* eyes follow the pointer / last tap */
-var eyes=[],look=null,lx=innerWidth/2,ly=innerHeight/3,raf=0;
-function collect(){eyes=$$(".pp").map(function(p){return{p:p,svg:p.ownerSVGElement}})}
-collect();
-function aim(){raf=0;eyes.forEach(function(o){var r=o.svg.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
-  var cx=r.left+r.width/2,cy=r.top+r.height*.4,dx=lx-cx,dy=ly-cy,d=Math.sqrt(dx*dx+dy*dy)||1,k=Math.min(1,d/160)*3.2;
-  o.p.style.transform="translate("+(dx/d*k).toFixed(2)+"px,"+(dy/d*k).toFixed(2)+"px)";});}
-function sched(){if(!raf)raf=requestAnimationFrame(aim)}
-if(!reduce){addEventListener("pointermove",function(e){lx=e.clientX;ly=e.clientY;sched()},{passive:true});addEventListener("pointerdown",function(e){lx=e.clientX;ly=e.clientY;sched()},{passive:true});addEventListener("scroll",sched,{passive:true});}
-
-/* tap reactions */
-$$(".crew").forEach(function(c){
-  var b=D.createElement("span");b.className="bubble";c.appendChild(b);
-  c.addEventListener("click",function(){
-    b.textContent=c.dataset.say||"";b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
-    c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");
-    if(c.dataset.c==="luffy"){c.classList.add("stretch");setTimeout(function(){c.classList.remove("stretch")},650);}
-    if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+/* Show the same character artwork at reading size on touch and keyboard. */
+const viewer = $("#crew-view");
+$$(".crew").forEach(button => {
+  button.addEventListener("click", () => {
+    const name = $(".nm", button).textContent;
+    const art = $("#crew-art");
+    art.src = $(".chr", button).src;
+    art.alt = name;
+    $("#crew-name").textContent = name;
+    $("#crew-line").textContent = button.dataset.say;
+    viewer.showModal();
   });
+});
+viewer.addEventListener("click", event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
 });
 
 /* pokeball */
