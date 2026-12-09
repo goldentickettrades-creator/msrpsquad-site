@@ -82,15 +82,6 @@ $$(".crew").forEach(function(c){
   if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){if(!ball.classList.contains("open")&&!busy){ball.classList.add("wob");setTimeout(function(){ball.classList.remove("wob")},1500)}},500)}},{threshold:.6});o.observe(ball)}
 })();
 
-/* feed demo (clearly an example) */
-(function(){var f=$("#feed");if(!f)return;
-  var data=[["Target","Elite Trainer Box","IN STOCK · AT MSRP",""],["Walmart","Booster Bundle","IN STOCK · WITHIN 15% OF MSRP",""],["Pokémon Center","Collection box","QUEUE LIVE","queue"],["Indie hobby shop","Mini tin display","IN STOCK · AT MSRP",""],["Target","Booster box","DRAWING OPEN","drawing"],["Indie hobby shop","Elite Trainer Box","IN STOCK · AT MSRP",""],["Pokémon Center","Premium collection","IN STOCK · AT MSRP",""],["Target","Booster Bundle","IN STOCK · AT MSRP",""]];
-  var i=0;function add(){var d=data[i%data.length];i++;var li=D.createElement("li");if(d[3])li.className=d[3];
-    li.innerHTML='<span class="st"></span><span class="pr"></span><span class="lk">Example · direct product link would go here</span>';
-    $(".st",li).textContent=d[2];$(".pr",li).textContent=d[0]+" · "+d[1];f.insertBefore(li,f.firstChild);while(f.children.length>4)f.removeChild(f.lastChild);}
-  add();add();add();if(!reduce)setInterval(add,2800);
-})();
-
 /* race demo */
 (function(){var go=$("#raceGo");if(!go)return;
   var cp=$("#cardPro"),cf=$("#cardFree"),bp=$("#barPro"),bf=$("#barFree"),kp=$("#clkPro"),kf=$("#clkFree"),run=false;
@@ -120,11 +111,4 @@ $$(".q").forEach(function(q){q.addEventListener("click",function(){var qa=q.pare
   $$(".qa.open").forEach(function(o){if(o!==qa){o.classList.remove("open");$(".q",o).setAttribute("aria-expanded","false")}});
   qa.classList.toggle("open",open);q.setAttribute("aria-expanded",open);});});
 
-/* gold spark trail on desktop */
-(function(){if(!hoverable||reduce)return;var cv=$("#trail"),cx=cv.getContext("2d"),pts=[],W,H,dpr=Math.min(2,devicePixelRatio||1);
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener("resize",size);
-  addEventListener("pointermove",function(e){for(var i=0;i<2;i++)pts.push({x:e.clientX+(Math.random()-.5)*6,y:e.clientY+(Math.random()-.5)*6,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2-.3,l:1,s:2+Math.random()*3})},{passive:true});
-  (function loop(){cx.clearRect(0,0,W,H);for(var i=pts.length-1;i>=0;i--){var p=pts[i];p.x+=p.vx;p.y+=p.vy;p.l-=.035;if(p.l<=0){pts.splice(i,1);continue}
-    cx.globalAlpha=p.l*.8;cx.fillStyle=i%2?"#FFC700":"#8fa4ff";cx.beginPath();cx.arc(p.x,p.y,p.s*p.l,0,6.283);cx.fill()}requestAnimationFrame(loop)})();
-})();
 })();

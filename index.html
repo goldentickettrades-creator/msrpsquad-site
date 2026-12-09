@@ -19,48 +19,57 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208">
+<link rel="stylesheet" href="site.css?v=drop-zone-1">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="assets/squad-foil.webp" as="image">
+<link rel="stylesheet" href="drop-zone.css?v=1">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<canvas id="trail" aria-hidden="true"></canvas>
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="#" class="brand" aria-label="MSRP Squad home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" class="logo" role="img" aria-label="MSRP Squad"> <g transform="translate(10 10)"> <rect x="0" y="0" width="100" height="100" rx="22" fill="#1E40FF"/> <g transform="rotate(30 50 50) translate(50 51) scale(0.86) translate(-50 -51)"> <path d="M40 10 H60 L75 28 V86 Q75 93 68 93 H32 Q25 93 25 86 V28 Z" fill="#FFFFFF"/> <circle cx="50" cy="24" r="5" fill="#1E40FF"/> <path transform="rotate(-30 50 61)" d="M56 38 L37 64 H48 L44 85 L63 57 H52 L57 38 Z" fill="#FFC700"/> </g> </g> <text x="132" y="83" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="62" letter-spacing="1"> <tspan fill="#FFFFFF">MSRP</tspan><tspan fill="#FFC700" dx="18">SQUAD</tspan> </text> </svg></a>
-    <nav aria-label="Primary"><a href="#ball">Join</a><a href="#worlds">Collect</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="promise.html">MSRP Promise</a></nav>
+    <button class="menu-toggle" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    <nav id="primary-links" aria-label="Primary"><a href="#race">Alert demo</a><a href="#worlds">Collectors</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="promise.html">MSRP Promise</a></nav>
     <a class="btn btn-gold sm mag" href="#pricing">Join the Squad</a>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="orb o1" data-par="0.06"></div><div class="orb o2" data-par="-0.04"></div><div class="orb o3" data-par="0.03"></div>
-  <div class="particles" id="particles" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow" data-r>Pokémon restocks, in your Discord.</p>
-      <h1 class="split"><span class="ln"><span>Clear prices.</span></span><span class="ln"><span class="gold">Less noise.</span></span></h1>
-      <p class="lead" data-r>Sealed Pokémon alerts from <strong>Target, Walmart, Pokémon Center + 14 indie hobby shops</strong>, with the store's price, MSRP and a direct product link. Join Squad Free, or try Squad Pro for every alert the moment we send it.</p>
-      <div class="cta-row" data-r>
-        <a class="btn btn-gold mag" href="https://whop.com/checkout/plan_wRdUoSanqycct">Try Squad Pro</a>
-        <a class="btn btn-ghost mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
-      </div>
-      <p class="fine" data-r><a href="promise.html">Read the MSRP Promise</a>: how we check each store, the 15% price cap, and what we will never do.</p>
-      <p class="fine" data-r>Squad Pro: $7.99/mo or $69/yr · 5-day free trial on monthly plans</p>
+<section class="drop-zone" id="top" aria-labelledby="drop-title">
+  <div class="drop-poster">
+    <div class="poster-meta"><span>POKÉMON TCG</span><span>DISCORD RESTOCK ALERTS</span></div>
+    <h1 id="drop-title">DROP ZONE</h1>
+    <div class="poster-copy">
+      <h2>Catch the restock.</h2>
+      <p>Get the store price, MSRP and a direct product link in Discord when sealed Pokémon hits shelves.</p>
+      <a class="join-pill" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
+      <a class="pro-link" href="#pricing">Explore Pro</a>
     </div>
-    <div class="stage" data-r>
-      <div class="feed-card" data-tilt>
-        <div class="fc-head"><span class="live-dot"></span><b>Example feed</b><em>illustrative, not live data</em></div>
-        <ul class="feed" id="feed" aria-live="off"></ul>
-        <p class="fc-foot">Every real alert carries the store's price, MSRP, status and a direct product link.</p>
-        <div class="shine"></div>
+    <div class="pack-stage" id="pack-stage">
+      <div class="pack-floor" aria-hidden="true"></div>
+      <div class="pack-body">
+        <button class="foil" id="foil" type="button" aria-label="Rip open a sample restock alert" aria-controls="pack-card" aria-expanded="false">
+          <span class="foil-art foil-top"></span><span class="foil-art foil-bottom"></span>
+        </button>
+        <article class="pack-card" id="pack-card" aria-label="Sample restock alert" hidden>
+          <div class="card-label"><img src="assets/mark.svg" width="24" height="24" alt=""> SAMPLE ALERT</div>
+          <img id="card-art" src="assets/x/prismatic-evolutions-etb.jpg" alt="" width="150" height="110">
+          <b id="card-title">Prismatic Evolutions</b>
+          <span id="card-product">Elite Trainer Box</span>
+          <div class="card-store"><span id="card-store">Target</span><strong id="card-status">At MSRP</strong></div>
+        </article>
       </div>
-      <button type="button" class="crew hero-pika" data-c="pikachu" data-say="Pika-pika! New drop?" aria-label="Pikachu: tap me"><span class="chr" data-c="pikachu"></span></button>
+    </div>
+    <div class="poster-demo">
+      <span class="demo-label">ALERT PREVIEW</span>
+      <button id="rip" type="button" aria-controls="pack-card" aria-expanded="false"><span class="rip-symbol" aria-hidden="true">✳</span> <span id="rip-label">Rip the pack</span></button>
+      <p id="pack-hint">Open a sample restock alert.</p>
+      <span class="sr-only" id="pack-status" role="status"></span>
     </div>
   </div>
-  <div class="scroll-hint" aria-hidden="true"><span></span></div>
 </section>
 
 <section class="marquee" aria-label="What we watch">
@@ -68,38 +77,13 @@
   <div class="mq rev"><div class="mq-t"><span class="o">Target</span><i>◆</i><span>Walmart</span><i>◆</i><span class="o">Pokémon Center</span><i>◆</i><span>Indie hobby shops</span><i>◆</i></div></div>
 </section>
 
-<section class="section ball-sec" id="ball">
-  <div class="wrap center">
-    <p class="kicker" data-r>Step one</p>
-    <h2 data-r>Tap the ball. <span class="gold">Join the Squad.</span></h2>
-    <div class="ball-stage">
-      <div class="ball-reveal" id="ballReveal">
-        <a class="btn btn-gold mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
-        <a class="btn btn-ghost mag" href="https://whop.com/checkout/plan_wRdUoSanqycct">Try Squad Pro · 5-day trial</a>
-        <a class="btn btn-ghost mag" href="https://discord.gg/CTK9a5H8Wj" target="_blank" rel="noopener">Peek at the Discord</a>
-      </div>
-      <button type="button" class="pball" id="pball" aria-label="Tap the ball to reveal the join buttons" aria-expanded="false">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <ellipse cx="100" cy="188" rx="64" ry="8" fill="#000" opacity=".35" class="pb-shadow"/>
-          <g class="pb-body">
-            <g class="pb-bottom"><path d="M8 100 A92 92 0 0 0 192 100Z" fill="#f4f6ff" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/></g>
-            <g class="pb-top"><path d="M8 100 A92 92 0 0 1 192 100Z" fill="#E8423A" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/><path d="M34 82 A70 70 0 0 1 86 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g>
-            <rect x="8" y="94" width="184" height="12" fill="#1b1730" class="pb-band"/>
-            <circle cx="100" cy="100" r="26" fill="#f4f6ff" stroke="#1b1730" stroke-width="7"/><circle cx="100" cy="100" r="11" fill="#fff" stroke="#1b1730" stroke-width="4" class="pb-btn"/>
-          </g>
-        </svg>
-        <span class="burst" aria-hidden="true"></span>
-      </button>
-      <p class="hint" id="ballHint">Tap the ball</p>
-    </div>
-  </div>
-</section>
-
 <section class="section race" id="race">
-  <div class="wrap">
+  <div class="wrap race-layout">
+    <div class="race-intro">
     <p class="kicker" data-r>The head start</p>
     <h2 data-r>Same alert. <span class="gold">Two minutes apart.</span></h2>
     <p class="sub" data-r>Squad Pro gets every alert the moment we send it. Squad Free gets it 2 minutes after. Press the button to watch an example play out (sped up).</p>
+    </div>
     <div class="race-box" data-r>
       <button type="button" class="btn btn-gold mag" id="raceGo">Send an example alert</button>
       <div class="lanes">
@@ -115,7 +99,7 @@
   <div class="wrap">
     <p class="kicker" data-r>For collectors</p>
     <h2 data-r>Two worlds. <span class="gold">One Squad.</span></h2>
-    <p class="sub" data-r>Tap anyone. They have opinions. Our own drawn fan-style renditions.</p>
+    <p class="sub" data-r>Pick a character from your crew.</p>
     <div class="world-grid">
       <article class="world pkm-w" data-r>
         <header><h3>Pokémon TCG</h3><p>Alerts live today: Target, Walmart, Pokémon Center and 14 indie hobby shops.</p></header>
@@ -159,7 +143,7 @@
 <section id="pricing" class="section pricing">
   <div class="wrap">
     <p class="kicker" data-r>Pricing</p>
-    <h2 data-r>Start free. Get every alert first with Squad Pro.</h2>
+    <h2 data-r>Choose your membership.</h2>
     <div class="toggle" role="group" aria-label="Billing period" data-r>
       <button type="button" class="on" data-period="monthly" aria-pressed="true">Monthly</button>
       <button type="button" data-period="annual" aria-pressed="false">Annual</button>
@@ -171,7 +155,6 @@
         <a class="btn btn-ghost-dark" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join free</a><div class="shine"></div>
       </article>
       <article class="tier featured" data-tilt data-r>
-        <p class="badge">Most popular</p>
         <h3>Squad Pro</h3>
         <p class="price" id="proPrice"><span id="priceNum">$7.99</span><small id="priceUnit">/mo</small></p>
         <p class="trial" id="proTrial">5-day free trial on monthly plans</p>
@@ -199,13 +182,34 @@
   </div>
 </section>
 
-<section class="final">
+<section class="section ball-sec" id="ball">
   <div class="wrap center">
-    <h2 data-r>Find your next restock.</h2>
-    <a class="btn btn-gold mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/" data-r>Join Squad Free</a>
-    <p class="fine" data-r>See the alerts. Meet the community. Upgrade when it fits.</p>
+    <p class="kicker" data-r>Community</p>
+    <h2 data-r>Tap the ball. <span class="gold">Join the Squad.</span></h2>
+    <div class="ball-stage">
+      <div class="ball-reveal" id="ballReveal">
+        <a class="btn btn-gold mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
+        <a class="btn btn-ghost mag" href="https://whop.com/checkout/plan_wRdUoSanqycct">Try Squad Pro · 5-day trial</a>
+        <a class="btn btn-ghost mag" href="https://discord.gg/CTK9a5H8Wj" target="_blank" rel="noopener">Peek at the Discord</a>
+      </div>
+      <button type="button" class="pball" id="pball" aria-label="Tap the ball to reveal the join buttons" aria-expanded="false">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse cx="100" cy="188" rx="64" ry="8" fill="#000" opacity=".35" class="pb-shadow"/>
+          <g class="pb-body">
+            <g class="pb-bottom"><path d="M8 100 A92 92 0 0 0 192 100Z" fill="#f4f6ff" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/></g>
+            <g class="pb-top"><path d="M8 100 A92 92 0 0 1 192 100Z" fill="#E8423A" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/><path d="M34 82 A70 70 0 0 1 86 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g>
+            <rect x="8" y="94" width="184" height="12" fill="#1b1730" class="pb-band"/>
+            <circle cx="100" cy="100" r="26" fill="#f4f6ff" stroke="#1b1730" stroke-width="7"/><circle cx="100" cy="100" r="11" fill="#fff" stroke="#1b1730" stroke-width="4" class="pb-btn"/>
+          </g>
+        </svg>
+        <span class="burst" aria-hidden="true"></span>
+      </button>
+      <p class="hint" id="ballHint">Tap the ball</p>
+    </div>
   </div>
 </section>
+
+
 </main>
 
 <footer class="foot">
@@ -219,6 +223,7 @@
   </div>
 </footer>
 <script src="chars.js?v=20261208"></script>
-<script src="site.js?v=20261208"></script>
+<script src="drop-zone.js?v=1"></script>
+<script src="site.js?v=drop-zone-1"></script>
 </body>
 </html>
