@@ -93,6 +93,7 @@ function confetti(x, y, n = 60) {
     ], { duration: rand(1100, 1800), easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => c.remove();
   }
 }
+window.squadConfetti = confetti;
 const centerOf = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
 /* ---------- hero ball → sample alert ---------- */
