@@ -38,6 +38,7 @@ function start() {
   const RED = new THREE.Color("#E02A22");
   const ribbonMat = new THREE.MeshPhysicalMaterial({ color: RED.clone(), roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 });
   let ribbon = null, tipCap = null, curve = null, segs = 0, radial = mobile ? 12 : 20, reach = [];
+  let ribbonR = 20, segLen = 10; const tipV = new THREE.Vector3();
   const capGeo = new THREE.SphereGeometry(1, 32, 16);
   tipCap = new THREE.Mesh(capGeo, ribbonMat); scene.add(tipCap);
 
@@ -73,6 +74,7 @@ function start() {
     if (ribbon) { ribbon.geometry.dispose(); scene.remove(ribbon); }
     ribbon = new THREE.Mesh(geo, ribbonMat); scene.add(ribbon);
     tipCap.scale.setScalar(radius);
+    ribbonR = radius; segLen = len / segs;
     // reach[i] = deepest page-y reached by segment i (monotonic, for the scroll-driven draw)
     reach = new Float32Array(segs + 1); let m = -Infinity;
     for (let i = 0; i <= segs; i++) { m = Math.max(m, -curve.getPointAt(i / segs).y); reach[i] = m; }
@@ -159,6 +161,10 @@ function start() {
       ribbon.geometry.setDrawRange(0, tipIdx * radial * 6);
       const tp = curve.getPointAt(tipIdx / segs); tipCap.position.copy(tp);
       tipCap.visible = tipIdx < segs;
+      // tell the page where the ribbon is (a point a little behind the tip, on top of the tube) — Pikachu chases it
+      camera.updateMatrixWorld();
+      tipV.copy(curve.getPointAt(Math.max(0, tipIdx - 120 / segLen) / segs)); tipV.y += ribbonR; tipV.project(camera);
+      D.dispatchEvent(new CustomEvent("squad:tip", { detail: { x: (tipV.x + 1) / 2 * innerWidth, y: (1 - tipV.y) / 2 * innerHeight, on: tipIdx < segs } }));
     }
 
     // where should the ball be? the most-centred visible anchor, else riding the ribbon tip
