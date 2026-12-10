@@ -13,244 +13,222 @@
 <meta property="og:url" content="https://msrpsquad.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://msrpsquad.com/assets/og.png">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFC700">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=drop-zone-1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="squad.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="assets/squad-foil.webp" as="image">
-<link rel="stylesheet" href="drop-zone.css?v=crew-art-1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="#" class="brand" aria-label="MSRP Squad home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" class="logo" role="img" aria-label="MSRP Squad"> <g transform="translate(10 10)"> <rect x="0" y="0" width="100" height="100" rx="22" fill="#1E40FF"/> <g transform="rotate(30 50 50) translate(50 51) scale(0.86) translate(-50 -51)"> <path d="M40 10 H60 L75 28 V86 Q75 93 68 93 H32 Q25 93 25 86 V28 Z" fill="#FFFFFF"/> <circle cx="50" cy="24" r="5" fill="#1E40FF"/> <path transform="rotate(-30 50 61)" d="M56 38 L37 64 H48 L44 85 L63 57 H52 L57 38 Z" fill="#FFC700"/> </g> </g> <text x="132" y="83" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="62" letter-spacing="1"> <tspan fill="#FFFFFF">MSRP</tspan><tspan fill="#FFC700" dx="18">SQUAD</tspan> </text> </svg></a>
-    <button class="menu-toggle" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
-    <nav id="primary-links" aria-label="Primary"><a href="#race">Alert demo</a><a href="#worlds">Collectors</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="promise.html">MSRP Promise</a></nav>
-    <a class="btn btn-gold sm mag" href="#pricing">Join the Squad</a>
-  </div>
+  <a href="#top" class="brand" aria-label="MSRP Squad home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" class="logo" role="img" aria-label="MSRP Squad"><g transform="translate(10 10)"><rect x="0" y="0" width="100" height="100" rx="22" fill="#1E40FF"/><g transform="rotate(30 50 50) translate(50 51) scale(0.86) translate(-50 -51)"><path d="M40 10 H60 L75 28 V86 Q75 93 68 93 H32 Q25 93 25 86 V28 Z" fill="#FFFFFF"/><circle cx="50" cy="24" r="5" fill="#1E40FF"/><path transform="rotate(-30 50 61)" d="M56 38 L37 64 H48 L44 85 L63 57 H52 L57 38 Z" fill="#FFC700"/></g></g><text x="132" y="83" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="62" letter-spacing="1"><tspan class="lg-a">MSRP</tspan><tspan class="lg-b" dx="18">SQUAD</tspan></text></svg></a>
+  <button class="menu-toggle" type="button" aria-controls="primary-links" aria-expanded="false"><span></span><span></span><b class="sr-only">Menu</b></button>
+  <nav id="primary-links" aria-label="Primary">
+    <a href="#race"><i>01</i>Alert demo</a><a href="#how"><i>02</i>How it works</a><a href="#pricing"><i>03</i>Pricing</a><a href="#faq"><i>04</i>FAQ</a><a href="promise.html"><i>↗</i>MSRP Promise</a>
+  </nav>
+  <a class="pill pill-dark mag" href="#pricing">Join the Squad</a>
 </header>
 
 <main id="main">
-<section class="drop-zone" id="top" aria-labelledby="drop-title">
-  <div class="drop-poster">
-    <div class="poster-meta"><span>POKÉMON TCG</span><span>DISCORD RESTOCK ALERTS</span></div>
-    <h1 id="drop-title">DROP ZONE</h1>
-    <div class="poster-copy">
-      <h2>Catch the restock.</h2>
-      <p>Get the store price, MSRP and a direct product link in Discord when sealed Pokémon hits shelves.</p>
-      <a class="join-pill" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
-      <a class="pro-link" href="#pricing">Explore Pro</a>
-    </div>
-    <div class="pack-stage" id="pack-stage">
-      <div class="pack-floor" aria-hidden="true"></div>
-      <div class="pack-body">
-        <button class="foil" id="foil" type="button" aria-label="Rip open a sample restock alert" aria-controls="pack-card" aria-expanded="false">
-          <span class="foil-art foil-top"></span><span class="foil-art foil-bottom"></span>
-        </button>
-        <article class="pack-card" id="pack-card" aria-label="Sample restock alert" hidden>
-          <div class="card-label"><img src="assets/mark.svg" width="24" height="24" alt=""> SAMPLE ALERT</div>
-          <img id="card-art" src="assets/x/prismatic-evolutions-etb.jpg" alt="" width="150" height="110">
-          <b id="card-title">Prismatic Evolutions</b>
-          <span id="card-product">Elite Trainer Box</span>
-          <div class="card-store"><span id="card-store">Target</span><strong id="card-status">At MSRP</strong></div>
-        </article>
-      </div>
-    </div>
-    <div class="poster-demo">
-      <span class="demo-label">ALERT PREVIEW</span>
-      <button id="rip" type="button" aria-controls="pack-card" aria-expanded="false"><span class="rip-symbol" aria-hidden="true">✳</span> <span id="rip-label">Rip the pack</span></button>
-      <p id="pack-hint">Open a sample restock alert.</p>
-      <span class="sr-only" id="pack-status" role="status"></span>
+
+<!-- 00 HERO -->
+<section class="sec hero" id="top" data-theme="gold" aria-labelledby="hero-title">
+  <div class="meta-row">
+    <span>POKÉMON TCG <b>·</b> ONE PIECE TCG</span>
+    <span class="hide-sm">DISCORD RESTOCK ALERTS</span>
+    <span>00 / DROP ZONE</span>
+  </div>
+  <h1 id="hero-title" class="mega">
+    <span class="ln"><span class="w"><span data-split>CATCH</span></span> <span class="w pika-host"><span data-split>THE</span><img class="peek peek-pika" data-depth="0.25" src="assets/characters/pikachu.webp" width="431" height="405" alt=""></span></span>
+    <span class="ln"><span class="w out" data-split>RESTOCK.</span></span>
+  </h1>
+
+
+  <div class="hero-copy">
+    <p>Get the <b>store price, MSRP</b> and a <b>direct product link</b> in Discord when sealed Pokémon hits shelves.</p>
+    <div class="row">
+      <a class="pill pill-dark mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free <span aria-hidden="true">→</span></a>
+      <a class="pill pill-line mag" href="#pricing">Explore Pro</a>
     </div>
   </div>
-</section>
 
-<section class="marquee" aria-label="What we watch">
-  <div class="mq"><div class="mq-t"><span>Restocks</span><i>⚡</i><span class="o">Drawings</span><i>⚡</i><span>Queues</span><i>⚡</i><span class="o">Invites</span><i>⚡</i><span>Price drops</span><i>⚡</i></div></div>
-  <div class="mq rev"><div class="mq-t"><span class="o">Target</span><i>◆</i><span>Walmart</span><i>◆</i><span class="o">Pokémon Center</span><i>◆</i><span>Indie hobby shops</span><i>◆</i></div></div>
-</section>
-
-<section class="section race" id="race">
-  <div class="wrap race-layout">
-    <div class="race-intro">
-    <p class="kicker" data-r>The head start</p>
-    <h2 data-r>Same alert. <span class="gold">Two minutes apart.</span></h2>
-    <p class="sub" data-r>Squad Pro gets every alert the moment we send it. Squad Free gets it 2 minutes after. Press the button to watch an example play out (sped up).</p>
-    </div>
-    <div class="race-box" data-r>
-      <button type="button" class="btn btn-gold mag" id="raceGo">Send an example alert</button>
-      <div class="lanes">
-        <div class="lane pro"><div class="lane-h"><b>Squad Pro</b><span class="clock" id="clkPro">0:00</span></div><div class="lane-bar"><i id="barPro"></i></div><div class="lane-card" id="cardPro"><span class="tag">Example alert</span> Instantly. Your pings fired.</div></div>
-        <div class="lane free"><div class="lane-h"><b>Squad Free</b><span class="clock" id="clkFree">0:00</span></div><div class="lane-bar"><i id="barFree"></i></div><div class="lane-card" id="cardFree"><span class="tag">Example alert</span> 2 minutes later, no pings.</div></div>
-      </div>
-      <p class="fine center">Simulation, sped up. No alert speed is guaranteed; retailer data and delivery can vary.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section worlds" id="worlds">
-  <div class="wrap">
-    <p class="kicker" data-r>For collectors</p>
-    <h2 data-r>Two worlds. <span class="gold">One Squad.</span></h2>
-    <p class="sub" data-r>Tap a character to see the artwork up close.</p>
-    <div class="world-grid">
-      <article class="world pkm-w" data-r>
-        <header><h3>Pokémon TCG</h3><p>Alerts live today: Target, Walmart, Pokémon Center and 14 indie hobby shops.</p></header>
-        <div class="crew-grid">
-<button type="button" class="crew" data-say="Pika-pika! New drop?" aria-label="View Pikachu" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/pikachu.webp" width="431" height="405" loading="lazy" decoding="async" alt="">
-          <span class="nm">Pikachu</span>
-        </button>
-<button type="button" class="crew" data-say="Hot restock!" aria-label="View Charmander" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/charmander.webp" width="382" height="431" loading="lazy" decoding="async" alt="">
-          <span class="nm">Charmander</span>
-        </button>
-<button type="button" class="crew" data-say="Squirtle squad, assemble!" aria-label="View Squirtle" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/squirtle.webp" width="417" height="431" loading="lazy" decoding="async" alt="">
-          <span class="nm">Squirtle</span>
-        </button>
-<button type="button" class="crew" data-say="Bulba! Alert incoming." aria-label="View Bulbasaur" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/bulbasaur.webp" width="431" height="402" loading="lazy" decoding="async" alt="">
-          <span class="nm">Bulbasaur</span>
-        </button>
-<button type="button" class="crew" data-say="Which one will I pick?" aria-label="View Eevee" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/eevee.webp" width="351" height="431" loading="lazy" decoding="async" alt="">
-          <span class="nm">Eevee</span>
-        </button>
-<button type="button" class="crew" data-say="Wait... what's MSRP?" aria-label="View Psyduck" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/psyduck.webp" width="333" height="431" loading="lazy" decoding="async" alt="">
-          <span class="nm">Psyduck</span>
-        </button>
+  <div class="ball-zone hero-ball">
+    <button class="ball-anchor" id="heroBall" data-ball="hero" type="button" aria-label="Open the ball for a sample restock alert">
+      <svg class="ball-svg" viewBox="0 0 200 200" aria-hidden="true"><g><path d="M8 100 A92 92 0 0 0 192 100Z" fill="#f4f6ff" stroke="#14112a" stroke-width="7"/><path d="M8 100 A92 92 0 0 1 192 100Z" fill="#E8423A" stroke="#14112a" stroke-width="7"/><rect x="8" y="94" width="184" height="12" fill="#14112a"/><circle cx="100" cy="100" r="26" fill="#f4f6ff" stroke="#14112a" stroke-width="7"/><circle cx="100" cy="100" r="11" fill="#fff" stroke="#14112a" stroke-width="4"/></g></svg>
+    </button>
+    <p class="ball-hint" id="heroHint"><span class="blink"></span> Tap the ball · sample alert</p>
+    <article class="alert-card" id="alertCard" aria-live="polite" hidden>
+      <header><img src="assets/mark.svg" width="22" height="22" alt=""><b>MSRP Squad</b><span class="bot">BOT</span><time>just now</time></header>
+      <div class="ac-body">
+        <img id="acArt" src="assets/x/prismatic-evolutions-etb.jpg" width="96" height="96" alt="">
+        <div>
+          <span class="ac-store" id="acStore">Target</span>
+          <b id="acTitle">Prismatic Evolutions</b>
+          <span id="acProduct">Elite Trainer Box</span>
+          <span class="ac-ok">● At MSRP</span>
         </div>
-      </article>
-      <article class="world opc-w" data-r>
-        <header><h3>One Piece TCG</h3><p>Binder full of Straw Hats? Tell us in the Discord which One Piece TCG drops you want us to watch. Alerts today cover Pokémon.</p></header>
-        <div class="crew-grid">
-<button type="button" class="crew" data-say="I'm gonna be King of the Restocks!" aria-label="View Luffy" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/luffy.webp" width="503" height="580" loading="lazy" decoding="async" alt="">
-          <span class="nm">Luffy</span>
-        </button>
-<button type="button" class="crew" data-say="...Which way is the Target?" aria-label="View Zoro" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/zoro.webp" width="474" height="580" loading="lazy" decoding="async" alt="">
-          <span class="nm">Zoro</span>
-        </button>
-<button type="button" class="crew" data-say="At MSRP? Show me the link." aria-label="View Nami" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/nami.webp" width="374" height="580" loading="lazy" decoding="async" alt="">
-          <span class="nm">Nami</span>
-        </button>
-<button type="button" class="crew" data-say="I spotted it first. Obviously." aria-label="View Usopp" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/usopp.webp" width="558" height="580" loading="lazy" decoding="async" alt="">
-          <span class="nm">Usopp</span>
-        </button>
-<button type="button" class="crew" data-say="Alerts first. Always." aria-label="View Sanji" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/sanji.webp" width="355" height="580" loading="lazy" decoding="async" alt="">
-          <span class="nm">Sanji</span>
-        </button>
-<button type="button" class="crew" data-say="Welcome to the Squad!" aria-label="View Chopper" aria-haspopup="dialog">
-          <img class="chr" src="assets/characters/chopper.webp" width="580" height="367" loading="lazy" decoding="async" alt="">
-          <span class="nm">Chopper</span>
-        </button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="how" class="section how">
-  <div class="wrap">
-    <p class="kicker" data-r>How it works</p>
-    <h2 data-r>From joining to your first alert.</h2>
-    <ol class="steps">
-      <li data-r><span class="num">1</span><h3>Choose your membership</h3><p>Start with Squad Free or try Squad Pro. Whop handles membership and billing.</p></li>
-      <li data-r><span class="num">2</span><h3>Connect Discord</h3><p>Open the Discord app inside Whop, connect your account, then select Claim Access. Head to #welcome.</p></li>
-      <li data-r><span class="num">3</span><h3>Watch the feed</h3><p>Open #free-alerts (Squad Free) or your Squad Pro channels. Check the seller and price on the retailer's page before buying.</p></li>
-    </ol>
-    <div class="coverage-box" data-r><h3>What's live today</h3><p><strong>Squad Free:</strong> Target, Walmart and 14 indie hobby shop restock alerts, plus store-opening, drawing and queue heads-ups, in #free-alerts 2 minutes after Squad Pro.</p><p><strong>Squad Pro:</strong> every alert the moment we send it: Target, Walmart, Pokémon Center and 14 indie hobby shops, plus more stores, drawings, queues and invites as our licensed restock feed reports them. Your pings and price-drop alerts. Some alerts include an add-to-cart button that only adds the item to your own cart.</p><p class="note">Target and Pokémon Center alerts come as our licensed restock feed reports them. Every alert must be at MSRP or no more than 15% above that store's own MSRP. Coverage is not every product or every drop, and stock and checkout success are never guaranteed. <a href="promise.html">How we check each store</a>.</p></div>
-  </div>
-</section>
-
-<section id="pricing" class="section pricing">
-  <div class="wrap">
-    <p class="kicker" data-r>Pricing</p>
-    <h2 data-r>Choose your membership.</h2>
-    <div class="toggle" role="group" aria-label="Billing period" data-r>
-      <button type="button" class="on" data-period="monthly" aria-pressed="true">Monthly</button>
-      <button type="button" data-period="annual" aria-pressed="false">Annual</button>
-    </div>
-    <div class="tiers">
-      <article class="tier" data-tilt data-r>
-        <h3>Squad Free</h3><p class="price">$0</p><p class="sub">Meet the feed and the community.</p>
-        <ul><li>Target, Walmart + 14 indie hobby shop alerts</li><li>Store-opening, drawing and queue heads-ups</li><li>Posted 2 minutes after Squad Pro, no pings</li><li>Price, MSRP, status and direct product links</li><li>Release calendar with real product previews, chat and pulls</li></ul>
-        <a class="btn btn-ghost-dark" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join free</a><div class="shine"></div>
-      </article>
-      <article class="tier featured" data-tilt data-r>
-        <h3>Squad Pro</h3>
-        <p class="price" id="proPrice"><span id="priceNum">$7.99</span><small id="priceUnit">/mo</small></p>
-        <p class="trial" id="proTrial">5-day free trial on monthly plans</p>
-        <ul><li>Every alert instantly: Target, Walmart, Pokémon Center, 14 indie hobby shops and more feed stores</li><li>Drawings, queues and invites</li><li>Pings for the sets and product types you choose</li><li>Price-drop alerts</li><li>Price-check and sightings channels</li><li>Add-to-cart button where the store supports it (you still check out yourself)</li></ul>
-        <a class="btn btn-gold mag" id="proCta" href="https://whop.com/checkout/plan_wRdUoSanqycct">Start $7.99/mo trial</a>
-        <p class="fine" id="proFine">Monthly includes a 5-day free trial. Annual is $69/yr with no free trial. Cancel anytime in Whop.</p><div class="shine"></div>
-      </article>
-    </div>
-    <p class="fine center">Billed by Whop in USD; applicable tax may be added. Subscriptions renew until cancelled. Cancel in Whop to stop future renewals.</p>
-  </div>
-</section>
-
-<section id="faq" class="section">
-  <div class="wrap narrow">
-    <p class="kicker" data-r>FAQ</p>
-    <h2 data-r>A few things to know.</h2>
-    <div class="faq" id="faq-list">
-      <div class="qa"><button type="button" class="q" aria-expanded="false">Will an alert guarantee I get the product?<i></i></button><div class="a"><div><p>No. Stock and prices can change before checkout. Always verify the retailer's page. We send alerts; we do not reserve products, buy for you or access your retailer account.</p></div></div></div>
-      <div class="qa"><button type="button" class="q" aria-expanded="false">What does Squad Pro add?<i></i></button><div class="a"><div><p>Every alert with no delay (Target, Walmart, Pokémon Center, 14 indie hobby shops and more stores our feed reports), Pokémon Center restocks, invites, your choice of set and product-type pings, dated market references when available, price-drop alerts and the member discussion channels. Monthly plans start with a 5-day free trial; cancel anytime in Whop.</p></div></div></div>
-      <div class="qa"><button type="button" class="q" aria-expanded="false">Are free alerts delayed?<i></i></button><div class="a"><div><p>Yes. Squad Free alerts post 2 minutes after Squad Pro and cover Target, Walmart and 14 indie hobby shops, plus store-opening, drawing and queue heads-ups. Squad Pro gets every alert as soon as we send it. No alert speed is guaranteed; retailer data and delivery can vary.</p></div></div></div>
-      <div class="qa"><button type="button" class="q" aria-expanded="false">How do I get into Discord after joining?<i></i></button><div class="a"><div><p>Open MSRP Squad in Whop, choose its Discord app, connect the Discord account you want to use, then select Claim Access. If access looks wrong, contact #support or <a href="mailto:support@msrpsquad.com">support@msrpsquad.com</a>.</p></div></div></div>
-      <div class="qa"><button type="button" class="q" aria-expanded="false">What about cancellations and refunds?<i></i></button><div class="a"><div><p>Cancel in Whop before your monthly trial ends to avoid the first charge. Forgot to cancel? Email within 48 hours of the first charge for a full refund. Annual plans are refundable within 14 days. See the <a href="refund.html">full refund policy</a>.</p></div></div></div>
-      <div class="qa"><button type="button" class="q" aria-expanded="false">Do you sell cards or buy for me?<i></i></button><div class="a"><div><p>No. MSRP Squad is alerts only. We don't sell, hold, reserve or ship any product, and we never check out for you.</p></div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section ball-sec" id="ball">
-  <div class="wrap center">
-    <p class="kicker" data-r>Community</p>
-    <h2 data-r>Tap the ball. <span class="gold">Join the Squad.</span></h2>
-    <div class="ball-stage">
-      <div class="ball-reveal" id="ballReveal">
-        <a class="btn btn-gold mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
-        <a class="btn btn-ghost mag" href="https://whop.com/checkout/plan_wRdUoSanqycct">Try Squad Pro · 5-day trial</a>
-        <a class="btn btn-ghost mag" href="https://discord.gg/CTK9a5H8Wj" target="_blank" rel="noopener">Peek at the Discord</a>
       </div>
-      <button type="button" class="pball" id="pball" aria-label="Tap the ball to reveal the join buttons" aria-expanded="false">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <ellipse cx="100" cy="188" rx="64" ry="8" fill="#000" opacity=".35" class="pb-shadow"/>
-          <g class="pb-body">
-            <g class="pb-bottom"><path d="M8 100 A92 92 0 0 0 192 100Z" fill="#f4f6ff" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/></g>
-            <g class="pb-top"><path d="M8 100 A92 92 0 0 1 192 100Z" fill="#E8423A" stroke="#1b1730" stroke-width="7" stroke-linejoin="round"/><path d="M34 82 A70 70 0 0 1 86 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g>
-            <rect x="8" y="94" width="184" height="12" fill="#1b1730" class="pb-band"/>
-            <circle cx="100" cy="100" r="26" fill="#f4f6ff" stroke="#1b1730" stroke-width="7"/><circle cx="100" cy="100" r="11" fill="#fff" stroke="#1b1730" stroke-width="4" class="pb-btn"/>
-          </g>
-        </svg>
-        <span class="burst" aria-hidden="true"></span>
+      <footer><span id="acCount">Sample 1 of 3</span><button type="button" id="acNext">Another one ↻</button></footer>
+    </article>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<section class="ticker" aria-label="What we watch">
+  <div class="tk"><div class="tk-t"><span>RESTOCKS</span><i>⚡</i><span class="o">DRAWINGS</span><i>⚡</i><span>QUEUES</span><i>⚡</i><span class="o">INVITES</span><i>⚡</i><span>PRICE DROPS</span><i>⚡</i></div></div>
+  <div class="tk rev"><div class="tk-t"><span class="o">TARGET</span><i>◆</i><span>WALMART</span><i>◆</i><span class="o">POKÉMON CENTER</span><i>◆</i><span>INDIE HOBBY SHOPS</span><i>◆</i></div></div>
+</section>
+
+<!-- 01 RACE -->
+<section class="sec race" id="race" data-theme="blue">
+  <div class="chap">
+    <span class="chap-n" aria-hidden="true">01</span>
+    <div>
+      <p class="kicker">The head start</p>
+      <h2 class="big">Same alert.<br><span class="hl">Two minutes apart.</span></h2>
+    </div>
+  </div>
+  <div class="race-grid">
+    <div class="race-side">
+      <p class="lede">Squad Pro gets every alert the moment we send it. Squad Free gets it 2 minutes after. Press the button to watch an example play out (sped up).</p>
+      <button type="button" class="pill pill-gold mag" id="raceGo">⚡ Send an example alert</button>
+      <div class="ball-zone race-ball"><span class="ball-anchor ghost" data-ball="race" aria-hidden="true"></span></div>
+    </div>
+    <div class="feeds">
+      <div class="feed pro">
+        <div class="feed-h"><span class="hash">#</span><b>pro-alerts</b><span class="clock" id="clkPro">0:00</span></div>
+        <div class="feed-bar"><i id="barPro"></i></div>
+        <div class="msg" id="cardPro">
+          <img src="assets/mark.svg" width="34" height="34" alt="">
+          <div><b>MSRP Squad <span class="bot">BOT</span></b><p><span class="ping">@you</span> Example alert: Elite Trainer Box at MSRP. <em>Instantly. Your pings fired.</em></p></div>
+        </div>
+      </div>
+      <div class="feed free">
+        <div class="feed-h"><span class="hash">#</span><b>free-alerts</b><span class="clock" id="clkFree">0:00</span></div>
+        <div class="feed-bar"><i id="barFree"></i></div>
+        <div class="msg" id="cardFree">
+          <img src="assets/mark.svg" width="34" height="34" alt="">
+          <div><b>MSRP Squad <span class="bot">BOT</span></b><p>Example alert: Elite Trainer Box at MSRP. <em>2 minutes later, no pings.</em></p></div>
+        </div>
+      </div>
+      <p class="fine">Simulation, sped up. No alert speed is guaranteed; retailer data and delivery can vary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 HOW -->
+<section id="how" class="sec how" data-theme="gold">
+  <div class="chap">
+    <span class="chap-n" aria-hidden="true">02</span>
+    <div>
+      <p class="kicker">How it works</p>
+      <h2 class="big">From joining to<br><span class="hl">your first alert.</span></h2>
+    </div>
+  </div>
+  <ol class="steps">
+    <li data-r><span class="num">1</span><div><h3>Choose your membership</h3><p>Start with Squad Free or try Squad Pro. Whop handles membership and billing.</p></div></li>
+    <li data-r><span class="num">2</span><div><h3>Connect Discord</h3><p>Open the Discord app inside Whop, connect your account, then select Claim Access. Head to #welcome.</p></div></li>
+    <li data-r><span class="num">3</span><div><h3>Watch the feed</h3><p>Open #free-alerts (Squad Free) or your Squad Pro channels. Check the seller and price on the retailer's page before buying.</p></div></li>
+  </ol>
+  <div class="live-box" data-r>
+    <h3>What's live today</h3>
+    <p><strong>Squad Free:</strong> Target, Walmart and 14 indie hobby shop restock alerts, plus store-opening, drawing and queue heads-ups, in #free-alerts 2 minutes after Squad Pro.</p>
+    <p><strong>Squad Pro:</strong> every alert the moment we send it: Target, Walmart, Pokémon Center and 14 indie hobby shops, plus more stores, drawings, queues and invites as our licensed restock feed reports them. Your pings and price-drop alerts. Some alerts include an add-to-cart button that only adds the item to your own cart.</p>
+    <p class="note">Target and Pokémon Center alerts come as our licensed restock feed reports them. Every alert must be at MSRP or no more than 15% above that store's own MSRP. Coverage is not every product or every drop, and stock and checkout success are never guaranteed. <a href="promise.html">How we check each store</a>.</p>
+  </div>
+</section>
+
+<!-- 03 PRICING -->
+<section id="pricing" class="sec pricing" data-theme="night">
+  <div class="chap">
+    <span class="chap-n" aria-hidden="true">03</span>
+    <div>
+      <p class="kicker">Pricing</p>
+      <h2 class="big">Choose your<br><span class="hl">membership.</span></h2>
+    </div>
+  </div>
+  <div class="toggle" role="group" aria-label="Billing period">
+    <button type="button" class="on" data-period="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" data-period="annual" aria-pressed="false">Annual</button>
+  </div>
+  <div class="tiers">
+    <article class="tier" data-tilt>
+      <div class="tier-top"><h3>Squad Free</h3><span class="chip">Starter</span></div>
+      <p class="price">$0</p><p class="sub">Meet the feed and the community.</p>
+      <ul><li>Target, Walmart + 14 indie hobby shop alerts</li><li>Store-opening, drawing and queue heads-ups</li><li>Posted 2 minutes after Squad Pro, no pings</li><li>Price, MSRP, status and direct product links</li><li>Release calendar with real product previews, chat and pulls</li></ul>
+      <a class="pill pill-line-light block" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join free</a>
+      <div class="shine"></div>
+    </article>
+    <article class="tier featured" data-tilt>
+      <div class="tier-top"><h3>Squad Pro</h3><span class="chip gold">Instant</span></div>
+      <p class="price" id="proPrice"><span id="priceNum">$7.99</span><small id="priceUnit">/mo</small></p>
+      <p class="trial" id="proTrial">5-day free trial on monthly plans</p>
+      <ul><li>Every alert instantly: Target, Walmart, Pokémon Center, 14 indie hobby shops and more feed stores</li><li>Drawings, queues and invites</li><li>Pings for the sets and product types you choose</li><li>Price-drop alerts</li><li>Price-check and sightings channels</li><li>Add-to-cart button where the store supports it (you still check out yourself)</li></ul>
+      <a class="pill pill-gold block mag" id="proCta" href="https://whop.com/checkout/plan_wRdUoSanqycct">Start $7.99/mo trial</a>
+      <p class="fine" id="proFine">Monthly includes a 5-day free trial. Annual is $69/yr with no free trial. Cancel anytime in Whop.</p>
+      <div class="shine"></div>
+    </article>
+  </div>
+  <p class="fine center">Billed by Whop in USD; applicable tax may be added. Subscriptions renew until cancelled. Cancel in Whop to stop future renewals.</p>
+</section>
+
+<!-- 04 FAQ -->
+<section id="faq" class="sec faq-sec" data-theme="paper">
+  <div class="chap">
+    <span class="chap-n" aria-hidden="true">04</span>
+    <div>
+      <p class="kicker">FAQ</p>
+      <h2 class="big">A few things<br><span class="hl">to know.</span></h2>
+    </div>
+  </div>
+  <div class="faq" id="faq-list">
+    <div class="qa"><button type="button" class="q" aria-expanded="false">Will an alert guarantee I get the product?<i></i></button><div class="a"><div><p>No. Stock and prices can change before checkout. Always verify the retailer's page. We send alerts; we do not reserve products, buy for you or access your retailer account.</p></div></div></div>
+    <div class="qa"><button type="button" class="q" aria-expanded="false">What does Squad Pro add?<i></i></button><div class="a"><div><p>Every alert with no delay (Target, Walmart, Pokémon Center, 14 indie hobby shops and more stores our feed reports), Pokémon Center restocks, invites, your choice of set and product-type pings, dated market references when available, price-drop alerts and the member discussion channels. Monthly plans start with a 5-day free trial; cancel anytime in Whop.</p></div></div></div>
+    <div class="qa"><button type="button" class="q" aria-expanded="false">Are free alerts delayed?<i></i></button><div class="a"><div><p>Yes. Squad Free alerts post 2 minutes after Squad Pro and cover Target, Walmart and 14 indie hobby shops, plus store-opening, drawing and queue heads-ups. Squad Pro gets every alert as soon as we send it. No alert speed is guaranteed; retailer data and delivery can vary.</p></div></div></div>
+    <div class="qa"><button type="button" class="q" aria-expanded="false">How do I get into Discord after joining?<i></i></button><div class="a"><div><p>Open MSRP Squad in Whop, choose its Discord app, connect the Discord account you want to use, then select Claim Access. If access looks wrong, contact #support or <a href="mailto:support@msrpsquad.com">support@msrpsquad.com</a>.</p></div></div></div>
+    <div class="qa"><button type="button" class="q" aria-expanded="false">What about cancellations and refunds?<i></i></button><div class="a"><div><p>Cancel in Whop before your monthly trial ends to avoid the first charge. Forgot to cancel? Email within 48 hours of the first charge for a full refund. Annual plans are refundable within 14 days. See the <a href="refund.html">full refund policy</a>.</p></div></div></div>
+    <div class="qa"><button type="button" class="q" aria-expanded="false">Do you sell cards or buy for me?<i></i></button><div class="a"><div><p>No. MSRP Squad is alerts only. We don't sell, hold, reserve or ship any product, and we never check out for you.</p></div></div></div>
+  </div>
+</section>
+
+<!-- 05 FINAL -->
+<section class="sec final" id="join" data-theme="night">
+  <p class="kicker center">Community</p>
+  <h2 class="big center final-title">TAP THE BALL.<br><span class="out">JOIN THE SQUAD.</span></h2>
+  <div class="final-stage">
+    
+    <div class="ball-zone final-ball">
+      <img class="pop pop-l" src="assets/characters/pikachu.webp" width="431" height="405" alt="">
+      <img class="pop pop-r" src="assets/characters/luffy-solo.webp" width="211" height="570" alt="">
+      <button class="ball-anchor" id="finalBall" data-ball="final" type="button" aria-label="Tap the ball to reveal the join buttons" aria-expanded="false" aria-controls="finalReveal">
+        <svg class="ball-svg" viewBox="0 0 200 200" aria-hidden="true"><g><path d="M8 100 A92 92 0 0 0 192 100Z" fill="#f4f6ff" stroke="#14112a" stroke-width="7"/><path d="M8 100 A92 92 0 0 1 192 100Z" fill="#E8423A" stroke="#14112a" stroke-width="7"/><rect x="8" y="94" width="184" height="12" fill="#14112a"/><circle cx="100" cy="100" r="26" fill="#f4f6ff" stroke="#14112a" stroke-width="7"/><circle cx="100" cy="100" r="11" fill="#fff" stroke="#14112a" stroke-width="4"/></g></svg>
       </button>
-      <p class="hint" id="ballHint">Tap the ball</p>
     </div>
+    
   </div>
+  <div class="final-reveal" id="finalReveal">
+    <a class="pill pill-gold mag" href="https://whop.com/msrpsquad/products/msrp-squad-free/">Join Squad Free</a>
+    <a class="pill pill-white mag" href="https://whop.com/checkout/plan_wRdUoSanqycct">Try Squad Pro · 5-day trial</a>
+    <a class="pill pill-line-light mag" href="https://discord.gg/CTK9a5H8Wj" target="_blank" rel="noopener">Peek at the Discord</a>
+  </div>
+  <p class="ball-hint center" id="finalHint"><span class="blink"></span> Tap the ball</p>
 </section>
-
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" class="logo" role="img" aria-label="MSRP Squad"> <g transform="translate(10 10)"> <rect x="0" y="0" width="100" height="100" rx="22" fill="#1E40FF"/> <g transform="rotate(30 50 50) translate(50 51) scale(0.86) translate(-50 -51)"> <path d="M40 10 H60 L75 28 V86 Q75 93 68 93 H32 Q25 93 25 86 V28 Z" fill="#FFFFFF"/> <circle cx="50" cy="24" r="5" fill="#1E40FF"/> <path transform="rotate(-30 50 61)" d="M56 38 L37 64 H48 L44 85 L63 57 H52 L57 38 Z" fill="#FFC700"/> </g> </g> <text x="132" y="83" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="62" letter-spacing="1"> <tspan fill="#FFFFFF">MSRP</tspan><tspan fill="#FFC700" dx="18">SQUAD</tspan> </text> </svg>
+  <div class="foot-mega" aria-hidden="true">MSRP<span>SQUAD</span></div>
+  <div class="foot-in">
     <p><b>Alerts only.</b> MSRP Squad does not sell, hold, reserve or ship products and cannot guarantee stock, price or checkout success. Prices and availability change quickly; always confirm on the retailer's site. Nothing here is financial advice.</p>
     <p>MSRP Squad is an independent fan-run alert service, not affiliated with or endorsed by Nintendo, The Pokémon Company, or Toei Animation.</p>
     <p>MSRP Squad is also not affiliated with, endorsed by or sponsored by Creatures Inc., GAME FREAK inc., Target, Walmart, Pokémon Center, Best Buy, Amazon or any other retailer. Pokémon and Pokémon character names are trademarks of their respective owners. One Piece and its characters are trademarks of their respective owners. Character artwork comes from the <a href="https://www.pokemon.com/us/pokedex">Pokédex</a> and the <a href="https://www.onepiece-film.jp/red/en/movie-en/">One Piece Film: Red character gallery</a>. Some links may be affiliate links; we may earn a commission at no extra cost to you.</p>
@@ -258,13 +236,8 @@
     <p class="copy">© 2026 MSRP Squad</p>
   </div>
 </footer>
-<dialog id="crew-view" aria-labelledby="crew-name">
-  <form method="dialog"><button class="close-crew" aria-label="Close character view">Close</button></form>
-  <img id="crew-art" alt="">
-  <h3 id="crew-name"></h3>
-  <p id="crew-line"></p>
-</dialog>
-<script src="drop-zone.js?v=1"></script>
-<script src="site.js?v=crew-art-1"></script>
+
+<script src="squad.js?v=6"></script>
+<script type="module" src="scene.js?v=6"></script>
 </body>
 </html>
